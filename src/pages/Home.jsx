@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom';
 
+import mainImage from '../assets/main-image.jpg';
+import bgImage from '../assets/landing-bg.jpeg';
+
 function Home() {
   return (
-    <main className="flex flex-col relative overflow-hidden pt-[80px] pb-[112px] bg-[linear-gradient(rgba(245,248,246,0.85),rgba(245,248,246,0.85)),url('/images/landing-bg.jpeg')] bg-cover bg-center bg-fixed">
+    
+    <main 
+      className="flex flex-col relative overflow-hidden pt-[80px] pb-[112px] bg-cover bg-center bg-fixed"
+      style={{
+        backgroundImage: `linear-gradient(rgba(245,248,246,0.85), rgba(245,248,246,0.85)), url(${bgImage})`
+      }}
+    >
       
       {/* Hero Section */}
       <section className="pt-16 pb-16 flex flex-col items-center gap-10 relative z-10 mb-16 md:flex-row container">
@@ -33,11 +42,14 @@ function Home() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-[#c3e8fb]/50 to-[#e0f0fb]/50 rounded-full blur-3xl -z-10"></div>
           <div className="bg-surface-container-lowest rounded-[32px] p-4 shadow-[0_10px_30px_rgba(47,62,70,0.05)] border border-outline-variant/20 relative overflow-hidden transition-transform duration-700 group hover:scale-105">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/20 z-10 pointer-events-none rounded-[32px]"></div>
+            
+            {/* 3. Use the imported mainImage variable here */}
             <img 
-              src="/images/main-image.jpg" 
+              src={mainImage} 
               alt="Evocative calming environment" 
               className="w-full aspect-[4/5] object-cover rounded-3xl transition-transform duration-700 group-hover:scale-105"
             />
+            
             <div className="absolute bottom-8 right-8 z-20 px-4 py-2 rounded-xl flex items-center gap-3 glass-card">
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
               <span className="font-label-sm text-on-surface">Available 24/7</span>
@@ -89,7 +101,7 @@ function Home() {
           <p className="font-body-lg text-on-surface-variant mb-4">
             Regularly articulating your thoughts and feelings can be profoundly grounding. Our AI gently prompts you to explore what's on your mind, helping you unpack complex emotions in a non-judgmental environment.
           </p>
-          <p className="font-body-md text-on-surface-variant">
+          <p className="font-body-md text-on-surface-variant mb-4">
             Whether you're dealing with stress, anxiety, or simply need someone to listen, having a dedicated space for reflection fosters self-awareness and emotional resilience over time. It's not about immediate solutions, but about the therapeutic journey of being heard.
           </p>
           <ul className="flex flex-col gap-3 mt-2 p-0 list-none">
