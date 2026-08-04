@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom';
 
-import mainImage from '../assets/main-image.jpg';
-import bgImage from '../assets/landing-bg.jpeg';
-
 function Home() {
+  const baseUrl = import.meta.env.BASE_URL;
+
   return (
-    
     <main 
       className="flex flex-col relative overflow-hidden pt-[80px] pb-[112px] bg-cover bg-center bg-fixed"
       style={{
-        backgroundImage: `linear-gradient(rgba(245,248,246,0.85), rgba(245,248,246,0.85)), url(${bgImage})`
+        backgroundImage: `linear-gradient(rgba(245,248,246,0.85), rgba(245,248,246,0.85)), url('${baseUrl}images/landing-bg.jpeg')`
       }}
     >
       
@@ -43,9 +41,9 @@ function Home() {
           <div className="bg-surface-container-lowest rounded-[32px] p-4 shadow-[0_10px_30px_rgba(47,62,70,0.05)] border border-outline-variant/20 relative overflow-hidden transition-transform duration-700 group hover:scale-105">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/20 z-10 pointer-events-none rounded-[32px]"></div>
             
-            {/* 3. Use the imported mainImage variable here */}
+            {/* Dynamically point to the public folder using the baseUrl */}
             <img 
-              src={mainImage} 
+              src={`${baseUrl}images/main-image.jpg`} 
               alt="Evocative calming environment" 
               className="w-full aspect-[4/5] object-cover rounded-3xl transition-transform duration-700 group-hover:scale-105"
             />
