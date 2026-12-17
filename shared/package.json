@@ -1,0 +1,12 @@
+{
+  "name": "@serenemind/shared",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./session": "./schemas/session.schema.js",
+    "./chat": "./schemas/chat.schema.js",
+    "./auth": "./schemas/auth.schema.js",
+    "./crisis": "./schemas/crisis.schema.js"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@serenemind/model",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test src/evals/*.test.js"
+  },
+  "dependencies": {
+    "@serenemind/shared": "*"
+  }
+}

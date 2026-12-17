@@ -1,0 +1,17 @@
+{
+  "name": "@serenemind/server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test src/*.test.js"
+  },
+  "dependencies": {
+    "@serenemind/model": "*",
+    "@serenemind/shared": "*",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+import crypto from 'node:crypto';
+
+export function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `scrypt$${salt}$${derived}`;
+}
+
+export function verifyPassword(password, storedHash) {
+  if (typeof storedHash !== 'string' || typeof password !== 'string') return false;
+  const parts = storedHash.split('$');
+  if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+
+  const [, salt, expectedHex] = parts;
+  if (!salt || !expectedHex) return false;
+
+  const actual = crypto.scryptSync(password, salt, 64);
+  const expected = Buffer.from(expectedHex, 'hex');
+  if (actual.length !== expected.length) return false;
+
+  return crypto.timingSafeEqual(actual, expected);
+}
+
+export function generateAuthToken() {
+  return crypto.randomBytes(32).toString('base64url');
+}
+
+export function hashAuthToken(token) {
+  return crypto.createHash('sha256').update(String(token)).digest('hex');
+}
